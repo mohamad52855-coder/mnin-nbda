@@ -71,3 +71,780 @@
     color:#fff;border-color:rgba(124,92,255,.55);
     background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(34,211,238,.16));
   }
+/* ===== views ===== */
+  main{padding:22px 0 70px}
+  .view{display:none}
+  .view.on{display:block;animation:in .38s cubic-bezier(.2,.8,.2,1)}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .view.on{animation:none}
+    *{transition:none!important}
+  }
+
+  /* ===== typography ===== */
+  h1{font-size:clamp(27px,7.2vw,40px);line-height:1.28;margin:0 0 12px;font-weight:900;letter-spacing:-.7px}
+  h2{font-size:clamp(20px,5vw,26px);margin:0 0 10px;font-weight:800;letter-spacing:-.4px}
+  h3{font-size:17px;margin:0 0 6px;font-weight:800}
+  p{margin:0 0 14px;color:var(--muted)}
+  .grad{
+    background:linear-gradient(100deg,var(--brand2),var(--brand) 45%,#ff8ad4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .small{font-size:13.5px}
+  .tiny{font-size:12px;color:var(--muted)}
+
+  /* ===== components ===== */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:18px;margin:0 0 14px;
+    box-shadow:var(--shadow);
+  }
+  .card.tight{padding:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:800;font-size:15.5px;
+    padding:14px 20px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card2);color:var(--txt);cursor:pointer;
+    transition:transform .16s,box-shadow .2s,background .2s,opacity .2s;
+    width:100%;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brand),#5b8cff 55%,var(--brand2));
+    border-color:transparent;color:#08090d;
+    box-shadow:0 14px 34px -14px rgba(124,92,255,.95);
+  }
+  .btn-primary:hover{box-shadow:0 18px 44px -14px rgba(34,211,238,.7)}
+  .btn-ghost{background:transparent}
+  .btn-ghost:hover{background:var(--card)}
+  .btn-ok{background:linear-gradient(135deg,#1fa860,#25c26e);color:#04120a;border-color:transparent}
+  .btn-danger{background:transparent;border-color:rgba(239,91,91,.45);color:#ffb3b3}
+  .btn-danger:hover{background:rgba(239,91,91,.12)}
+  .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-row .btn{width:auto;flex:1 1 150px}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.35);
+    color:#cfc4ff;
+  }
+  .pill.ok{background:rgba(37,194,110,.14);border-color:rgba(37,194,110,.4);color:#9ff0c3}
+  .pill.warn{background:rgba(245,165,36,.13);border-color:rgba(245,165,36,.38);color:#ffd79a}
+
+  .bar{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}
+  .bar > i{
+    display:block;height:100%;width:0;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));
+    border-radius:999px;transition:width .55s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* ===== hero ===== */
+  .hero{padding:14px 0 6px;text-align:center}
+  .hero .pill{margin-bottom:16px}
+  .hero p{max-width:520px;margin:0 auto 20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+  .stat b{display:block;font-size:20px;background:linear-gradient(120deg,var(--brand2),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:11.5px;color:var(--muted)}
+
+  .feature{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .feature:last-child{border-bottom:0}
+  .feature .ico{
+    flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(34,211,238,.16));
+    border:1px solid var(--line);
+  }
+  .feature p{margin:0;font-size:14px}
+  /* ===== quiz ===== */
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted);font-weight:700}
+  .qtext{font-size:clamp(19px,5.4vw,24px);font-weight:900;line-height:1.45;margin:6px 0 18px;letter-spacing:-.3px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:right;
+    width:100%;font:inherit;font-size:15px;font-weight:600;
+    padding:15px 16px;border-radius:14px;margin-bottom:10px;
+    background:var(--card);border:1px solid var(--line);color:var(--txt);
+    cursor:pointer;transition:.18s;
+  }
+  .opt:hover{background:var(--card2);border-color:rgba(124,92,255,.5);transform:translateX(-4px)}
+  .opt:active{transform:scale(.985)}
+  .opt .num{
+    flex:0 0 27px;height:27px;border-radius:9px;display:grid;place-items:center;
+    font-size:12.5px;font-weight:900;color:#cfc4ff;
+    background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.35);
+  }
+
+  /* ===== result ===== */
+  .result-ico{font-size:52px;line-height:1;margin-bottom:6px}
+  .result-name{font-size:25px;font-weight:900;margin:0 0 6px}
+
+  /* ===== days ===== */
+  .day{
+    display:flex;gap:13px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:15px;margin-bottom:11px;
+    transition:.2s;
+  }
+  .day .badge{
+    flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-weight:900;font-size:14px;
+    background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.32);color:#cfc4ff;
+  }
+  .day .body{flex:1;min-width:0}
+  .day .body p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+  .day.done{border-color:rgba(37,194,110,.42);background:rgba(37,194,110,.07)}
+  .day.done .badge{background:rgba(37,194,110,.2);border-color:rgba(37,194,110,.45);color:#9ff0c3}
+  .day.locked{opacity:.52}
+  .day .check{
+    flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;
+    padding:8px 12px;border-radius:10px;cursor:pointer;
+    background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);
+    transition:.2s;
+  }
+  .day .check:hover{background:rgba(255,255,255,.16)}
+  .day .check.ok{background:rgba(37,194,110,.22);border-color:rgba(37,194,110,.5);color:#c6f7db}
+  .day .check:disabled{cursor:not-allowed}
+
+  /* ===== dashboard ===== */
+  .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0}
+  .grid7 span{
+    aspect-ratio:1;border-radius:10px;display:grid;place-items:center;
+    font-size:12px;font-weight:900;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);
+  }
+  .grid7 span.done{background:rgba(37,194,110,.24);border-color:rgba(37,194,110,.5);color:#c6f7db}
+  .grid7 span.now{border-color:var(--brand);box-shadow:0 0 0 2px rgba(124,92,255,.3);color:#fff}
+  /* ===== chat ===== */
+  .chat-box{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+  .msg{
+    max-width:88%;padding:11px 14px;border-radius:15px;font-size:14.5px;line-height:1.7;
+    animation:in .3s ease;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .msg.bot{background:var(--card2);border:1px solid var(--line);border-end-start-radius:5px;align-self:flex-start}
+  .msg.me{
+    background:linear-gradient(135deg,var(--brand),#5b8cff);
+    color:#08090d;font-weight:700;border-end-end-radius:5px;align-self:flex-end;
+  }
+  .msg.err{background:rgba(239,91,91,.13);border:1px solid rgba(239,91,91,.35);color:#ffc9c9;align-self:flex-start}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{
+    font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;
+    padding:8px 13px;border-radius:999px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    transition:.2s;
+  }
+  .chips button:hover{color:var(--txt);border-color:rgba(124,92,255,.5)}
+  .composer{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:8px}
+  .composer textarea{
+    flex:1;font:inherit;font-size:15px;resize:none;min-height:48px;max-height:120px;
+    padding:13px 14px;border-radius:14px;
+    background:var(--card2);border:1px solid var(--line);color:var(--txt);
+  }
+  .composer textarea:focus{outline:none;border-color:rgba(124,92,255,.6)}
+  .composer button{
+    flex:0 0 48px;height:48px;border-radius:14px;border:0;cursor:pointer;font-size:19px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#08090d;
+    transition:.2s;
+  }
+  .composer button:active{transform:scale(.94)}
+
+  details.keybox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+  details.keybox summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--muted)}
+  details.keybox summary::-webkit-details-marker{display:none}
+  details.keybox input{
+    width:100%;margin-top:10px;font:inherit;font-size:13.5px;
+    padding:11px 12px;border-radius:10px;
+    background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--txt);
+  }
+  details.keybox input:focus{outline:none;border-color:rgba(124,92,255,.6)}
+
+  footer.foot{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center}
+  footer.foot p{font-size:12.5px;margin:0 0 12px}
+  .toast{
+    position:fixed;bottom:20px;left:50%;transform:translate(-50%,24px);
+    background:#151a23;border:1px solid var(--line);border-radius:13px;
+    padding:11px 18px;font-size:13.5px;font-weight:700;
+    opacity:0;pointer-events:none;transition:.28s;z-index:99;
+    box-shadow:var(--shadow);max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .center{text-align:center}
+  .mt{margin-top:16px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#" data-nav="home"><span class="dot"></span> منين نبدا؟</a>
+    <nav class="nav" id="nav">
+      <button data-nav="home">الرئيسية</button>
+      <button data-nav="challenge">التحدي</button>
+      <button data-nav="dashboard">لوحتي</button>
+      <button data-nav="chat">المساعد</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="view-home">
+    <div class="hero">
+      <span class="pill">🇲🇦 موجه للشباب المغربي · مجاني 100%</span>
+      <h1>ماقادرش تعرف <span class="grad">منين تبدا؟</span><br />ها الحل قدامك.</h1>
+      <p>بزاف ديال الشباب عندهم الطاقة والوقت، ولكن ما عارفينش فين يوجهوهم. هنا غادي تدوز اختبار قصير بالدارجة، نكتاشفو معاك الاتجاه اللي كيناسبك، ونعطيك تحدّي 7 أيام تبدا بيه فعلاً — خطوة بخطوة.</p>
+      <button class="btn btn-primary" id="startBtn">بدا دابا مجاناً</button>
+      <p class="tiny mt">بلا تسجيل · بلا إيميل · بلا كلمة سر</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>10</b><span>أسئلة قصيرة</span></div>
+      <div class="stat"><b>7</b><span>أيام ديال التطبيق</span></div>
+      <div class="stat"><b>6</b><span>اتجاهات ممكنة</span></div>
+    </div>
+
+    <div class="card mt">
+      <h2>كيفاش كيخدم الموقع؟</h2>
+      <div class="feature">
+        <div class="ico">🧭</div>
+        <div><h3>1. اختبار اكتشاف الذات</h3><p>10 أسئلة على الاهتمامات والمهارات والوقت والإمكانيات. النتيجة كتقترح ليك اتجاه قريب منك.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ico">🔥</div>
+        <div><h3>2. تحدي 7 أيام</h3><p>كل نهار مهمة صغيرة كتقربك من الاتجاه. اليوم اللي موراك ما كيتفتحش حتى تكمل اللي قبله.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ico">📊</div>
+        <div><h3>3. لوحة التقدم</h3><p>كتشوف الاتجاه ديالك، مهمة اليوم، والأيام اللي كملت — وكل شي محفوظ فالهاتف ديالك.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ico">💬</div>
+        <div><h3>4. مساعد بالدارجة</h3><p>كيقترح عليك خطوات عملية منين كتحبس. كيخدم بلا إنترنت وكيقدر يتوصل بـGemini إلا بغيت.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>واش هاد الموقع ليا؟</h2>
+      <p>إلا كنت شاب/شابة عندك 15 عام ولا أكثر، وحاسس راسك تايه، وما عندكش فكرة شنو دير فحياتك — هاد الموقع تصاوب ليك. ماشي غادي يعطيك "الوظيفة المثالية"، ولكن غادي يعاونك تلقى أول خطوة حقيقية.</p>
+      <button class="btn btn-primary" data-nav="quiz">دير الاختبار دابا</button>
+    </div>
+  </section>
+  <!-- ================= QUIZ ================= -->
+  <section class="view" id="view-quiz">
+    <div class="qhead">
+      <span id="qCount">السؤال 1 من 10</span>
+      <span id="qPct">10%</span>
+    </div>
+    <div class="bar"><i id="qBar"></i></div>
+
+    <div id="quizBody">
+      <h2 class="qtext" id="qText">...</h2>
+      <div id="qOpts"></div>
+    </div>
+
+    <div id="quizResult" style="display:none"></div>
+  </section>
+
+  <!-- ================= CHALLENGE ================= -->
+  <section class="view" id="view-challenge">
+    <h1 style="font-size:26px">التحدي ديال 7 أيام</h1>
+    <p>مهمة وحدة كل نهار، صغيرة وقابلة للتطبيق. كمل اليوم باش يتفتح ليك اللي موراه.</p>
+    <div class="card tight">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800">
+        <span>التقدم</span><span id="chPct">0%</span>
+      </div>
+      <div class="bar"><i id="chBar"></i></div>
+      <p class="tiny" id="chState" style="margin:6px 0 0">ما بديتيش بعد.</p>
+    </div>
+    <div id="daysList"></div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="view" id="view-dashboard">
+    <h1 style="font-size:26px">لوحتي</h1>
+    <div id="dashBody"></div>
+  </section>
+  <!-- ================= CHAT ================= -->
+  <section class="view" id="view-chat">
+    <h1 style="font-size:26px">المساعد ديالك</h1>
+    <p>هضر معايا بالدارجة. كنجاوبك محلياً بلا إنترنت، وكيتوفر الذكاء الاصطناعي إلا زدت مفتاح Gemini.</p>
+
+    <details class="keybox">
+      <summary>⚙️ ربط Gemini (اختياري)</summary>
+      <p class="tiny" style="margin:8px 0 0">حط المفتاح ديالك هنا. كيتسجل غير فالهاتف ديالك، ما كاينش فالكود.</p>
+      <input id="keyInput" type="password" placeholder="Gemini API Key" autocomplete="off" />
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn btn-ghost" id="saveKey" style="font-size:13px;padding:10px">تسجيل المفتاح</button>
+        <button class="btn btn-ghost" id="clearKey" style="font-size:13px;padding:10px">حيد المفتاح</button>
+      </div>
+      <p class="tiny" id="keyState" style="margin:8px 0 0"></p>
+    </details>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="chips" id="chips">
+      <button data-say="منين نبدا؟">منين نبدا؟</button>
+      <button data-say="شنو نتعلم فالبرمجة؟">شنو نتعلم فالبرمجة؟</button>
+      <button data-say="كيفاش نلقى الوقت؟">كيفاش نلقى الوقت؟</button>
+      <button data-say="شنو ندير فالتصميم؟">شنو ندير فالتصميم؟</button>
+      <button data-say="كيفاش نبيع خدمتي؟">كيفاش نبيع خدمتي؟</button>
+    </div>
+
+    <div class="composer">
+      <textarea id="chatInput" rows="1" placeholder="كتب الرسالة ديالك هنا..."></textarea>
+      <button id="sendBtn" aria-label="صيفط">➤</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>بلا تسجيل، بلا إيميل، بلا بنك. كل شي كيتسجل غير فالهاتف ديالك.</p>
+    <button class="btn btn-danger" id="wipeBtn" style="max-width:280px;margin:0 auto">مسح كل البيانات المحفوظة</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1) البيانات
+     ========================================================= */
+
+  var STORE = "mnin_nbda_v1";
+
+  var TRACKS = {
+    tech: {
+      name: "البرمجة والتقنية",
+      emoji: "💻",
+      desc: "كتحب تفهم كيفاش كتخدم الحوايج من الداخل وكتحل المشاكل. هاد الاتجاه كيبدا بخطوات صغيرة فـHTML وCSS، وكيقدر يوصلك لتطوير الويب والتطبيقات.",
+      tasks: [
+        "نزل محرر كود على التيليفون ولا الحاسوب (بحال Acode ولا VS Code) واكتب أول صفحة فيها السمية ديالك.",
+        "تعلم 3 وسوم HTML (h1 و p و img) وجربهم فصفحة تجريبية.",
+        "صاوب صفحة بسيطة فيها «شكون أنا» وشنو كتحب.",
+        "تعلم CSS: بدل الألوان والخطوط والمسافات فالصفحة اللي صاوبتي.",
+        "صاوب بطاقة (card) فيها صورة وزر وتصميم نقي.",
+        "كتب 5 أفكار مواقع كتعاونك ولا كتعاون ناس بحالك.",
+        "جمع الصفحات ديالك فملف واحد وشاركها مع صاحبك ولا فمجموعة."
+      ]
+    },
+    design: {
+      name: "التصميم والجرافيك",
+      emoji: "🎨",
+      desc: "عينك كتلاحظ التفاصيل والجمال. هاد الاتجاه كيبدا بالأساسيات ديال الشكل واللون والخط، وكيوجهك للتصميم الرقمي والهوية البصرية.",
+      tasks: [
+        "حل تطبيق Canva ولا IbisPaint وصاوب لوغو بسيط بسميتك.",
+        "جمع 10 تصاور ديال تصاميم كتعجبك وحدد علاش عجبوك.",
+        "تعلم 3 قواعد: المساحة البيضاء، التباين، اختيار الخطوط.",
+        "صاوب منشور أنستغرام بسيط بقياس 1080×1080.",
+        "عاود صاوب نفس المنشور بلون وخط مختلفين وقارن.",
+        "صاوب هوية بسيطة: لوغو + 3 ألوان + خط واحد.",
+        "جمع 5 تصاميم ديالك فملف واحد ووريهم لشي حد كيثق فذوقو."
+      ]
+    },
+    content: {
+      name: "التسويق الرقمي وصناعة المحتوى",
+      emoji: "📣",
+      desc: "كتعرف تهضر وتوصل الفكرة وتقنع. هاد الاتجاه كيبدا بالكتابة والتنظيم وبناء حساب، وكيوجهك للتسويق والمحتوى الرقمي.",
+      tasks: [
+        "اختار موضوع كتفهم فيه واكتب 5 أفكار منشورات.",
+        "افتح حساب ولا صفحة مخصصة لهاد الموضوع وسميها بوضوح.",
+        "اكتب أول منشور وحيد كل شي ماشي ضروري.",
+        "تعلم كتابة عنوان كيجذب: كتب 5 عناوين مختلفة لنفس الفكرة.",
+        "صاوب منشور ثاني واستعمل فيه واحد من العناوين.",
+        "جاوب على 5 أسئلة ولا تعليقات ديال الناس فمجموعة.",
+        "حلل: شمن منشور جاب تفاعل أكثر وعلاش."
+      ]
+    },
+    media: {
+      name: "التصوير والمونتاج",
+      emoji: "🎬",
+      desc: "كتحب الصورة والحركة والحكاية البصرية. هاد الاتجاه كيبدا بالضوء والزاوية والتقطيع، وكيوجهك للتصوير والمونتاج.",
+      tasks: [
+        "صور 5 حوايج فدارك بضوء طبيعي واكتب علاش عجبوك.",
+        "نزل تطبيق مونتاج (بحال InShot) وجرب تقطع فيديو 15 ثانية.",
+        "تعلم قاعدة الثلث فالتصوير وجربها فصورة وحدة.",
+        "صور فيديو 30 ثانية على شي حاجة كتفهم فيها.",
+        "زيد موسيقى ونصوص على الفيديو.",
+        "صاوب نسخة ثانية أقصر (10 ثواني) من نفس الفيديو.",
+        "جمع 3 فيديوهات فملف وشاركهم مع شي حد."
+      ]
+    },
+    craft: {
+      name: "الصناعة اليدوية والتجارة",
+      emoji: "🛠️",
+      desc: "كتحب تصاوب حوايج بيديك وكتحس بالمنتوج. هاد الاتجاه كيبدا بمنتوج بسيط وتكلفة وثمن، وكيوجهك للصناعة اليدوية والبيع.",
+      tasks: [
+        "اختار منتوج بسيط تقدرو تصاوبو (سلسلة، شمعة، كيس، رسمة).",
+        "حسب تكلفة المواد فورقة، بلا ما تخبي حتى درهم.",
+        "صاوب أول نسخة ولو ماشي مزيانة.",
+        "صور المنتوج على خلفية نقية.",
+        "حدد الثمن: التكلفة + الربح ديالك.",
+        "كتب وصف قصير وواضح للمنتوج.",
+        "عرض المنتوج على 5 أشخاص وشوف واش كيبيع ولا لا."
+      ]
+    },
+    teach: {
+      name: "التعليم والتكوين",
+      emoji: "🧑‍🏫",
+      desc: "كتحب تشرح وتفهم الناس وكتحس بالمتعة منين شي حد كيتعلم بسبابك. هاد الاتجاه كيبدا بالتبسيط والتدرج، وكيوجهك للتدريب والتكوين.",
+      tasks: [
+        "اختار حاجة كتعرفها مزيان ويقدر يتعلمها شي حد.",
+        "كتب 5 خطوات واضحة باش تشرحها.",
+        "شرح الخطوات لصاحبك ولا لخوتك وسجل واش فهمو.",
+        "صاوب فيديو قصير (دقيقة) فيه أول خطوتين.",
+        "زيد مثال عملي فالفيديو.",
+        "سول 3 أشخاص شنو ما فهموهش وعدل الشرح.",
+        "نشر الفيديو ولا عرضو على مجموعة."
+      ]
+    }
+  };
+
+  var QUESTIONS = [
+    { q: "إمتى كتحس براسك مرتاح أكثر؟", o: [
+      { t: "منين كنصاوب ولا كنرسم حاجة بيديا", s: { design: 3, craft: 2 } },
+      { t: "منين كنحل مشكل فالحاسوب ولا فالتيليفون", s: { tech: 3 } },
+      { t: "منين كنهضر مع الناس وكنقنعهم", s: { content: 3, teach: 2 } },
+      { t: "منين كنصور ولا كنصور فيديو", s: { media: 3 } }
+    ]},
+    { q: "شنو أقرب حاجة ليك دابا؟", o: [
+      { t: "ندير حساب أنستغرام لمشروع وكنظم المحتوى", s: { content: 3 } },
+      { t: "نتعلم لغة برمجة ونصاوب حاجة بالكود", s: { tech: 3 } },
+      { t: "نرسم لوغو ولا منشور بتصميم نقي", s: { design: 3 } },
+      { t: "نمونتج فيديو قصير ونحطو موسيقى", s: { media: 3 } }
+    ]},
+    { q: "شحال من وقت عندك فالنهار؟", o: [
+      { t: "أقل من ساعة", s: { tech: 1, content: 1 } },
+      { t: "ساعة حتى ساعتين", s: { design: 1, media: 1 } },
+      { t: "أكثر من ساعتين", s: { tech: 2, craft: 2 } },
+      { t: "غير فالويكاند", s: { craft: 2, teach: 1 } }
+    ]},
+    { q: "شنو كاين عندك وكيمكن تستعملو؟", o: [
+      { t: "تيليفون فيه كاميرا مزيانة", s: { media: 2 } },
+      { t: "حاسوب ولا لابتوب", s: { tech: 2, design: 1 } },
+      { t: "أدوات يدوية ولا دفتر وأقلام", s: { craft: 2, design: 1 } },
+      { t: "حساب فالسوشل ميديا فيه شي متابعين", s: { content: 2 } }
+    ]},
+    { q: "أي نوع من المشاكل كتحب تحلها؟", o: [
+      { t: "مشكل تقني: حاجة خاسرة بغيت نصلحها", s: { tech: 3 } },
+      { t: "مشكل تواصل: الناس ما فهموش الخدمة", s: { content: 3 } },
+      { t: "مشكل جمالي: التصميم خايب بزاف", s: { design: 3 } },
+      { t: "مشكل تنظيم: بغيت خطة واضحة", s: { teach: 2, craft: 1 } }
+    ]},
+    { q: "كيفاش كتعلم حاجة جديدة؟", o: [
+      { t: "بالتجريب والكتابة حتى نفهم", s: { tech: 2, craft: 2 } },
+      { t: "بالفيديوهات ومن بعد كنطبق", s: { media: 2 } },
+      { t: "مع شي حد كيعرف كيشرح ليا", s: { teach: 3 } },
+      { t: "بالملاحظة والمقارنة والتصميم", s: { design: 2, content: 1 } }
+    ]},
+    { q: "شنو كتشوف راسك فيه من بعد؟", o: [
+      { t: "موقع ولا تطبيق صاوبتو بيديا", s: { tech: 3 } },
+      { t: "علامة (براند) عندها متابعين", s: { content: 3 } },
+      { t: "منتوج مصنوع بيديا وكنبيعه", s: { craft: 3 } },
+      { t: "ستوديو تصوير ومونتاج", s: { media: 3 } }
+    ]},
+    { q: "واش عندك شي حاجة كتحب تشرحها للناس؟", o: [
+      { t: "التقنية وكيفاش كتخدم الحوايج", s: { teach: 2, tech: 1 } },
+      { t: "الستايل والجمال والألوان", s: { design: 2, content: 1 } },
+      { t: "الحرف والصناعة بليد", s: { craft: 2, teach: 1 } },
+      { t: "التصوير والزوايا والضوء", s: { media: 2 } }
+    ]},
+    { q: "كيفاش مع الروتين والتكرار؟", o: [
+      { t: "كنحب التمرين والتكرار حتى نتقن", s: { craft: 2, tech: 2 } },
+      { t: "كنحب التنويع فالأفكار", s: { content: 2, media: 2 } },
+      { t: "كنحب نبدل كل نهار حاجة", s: { media: 1, design: 1 } },
+      { t: "كنمل بسرعة إلا ما شفتش نتيجة", s: { content: 1, teach: 1 } }
+    ]},
+    { q: "شنو الهدف ديالك من هاد المشروع؟", o: [
+      { t: "نتعلم مهارة كنستافد منها", s: { tech: 2, design: 2 } },
+      { t: "ندير فلوس من خدمة كنقدمها", s: { content: 2, craft: 2 } },
+      { t: "نعاون الناس ونتشارك المعرفة", s: { teach: 3 } },
+      { t: "نبني بورتفوليو ونبان", s: { media: 2, design: 1 } }
+    ]}
+  ];
+  /* =========================================================
+     2) الحالة والتخزين
+     ========================================================= */
+
+  var state = {
+    direction: null,
+    scores: null,
+    completed: [],
+    quizAt: 0,
+    geminiKey: "",
+    chat: []
+  };
+
+  function save(){
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){}
+  }
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(o && typeof o === "object"){
+        if(o.direction && TRACKS[o.direction]) state.direction = o.direction;
+        if(o.scores && typeof o.scores === "object") state.scores = o.scores;
+        if(Array.isArray(o.completed)) state.completed = o.completed.filter(function(n){ return n >= 0 && n < 7; });
+        if(typeof o.geminiKey === "string") state.geminiKey = o.geminiKey;
+        if(Array.isArray(o.chat)) state.chat = o.chat.slice(-40);
+      }
+    } catch(e){}
+  }
+
+  /* =========================================================
+     3) أدوات مساعدة
+     ========================================================= */
+
+  var $ = function(s){ return document.querySelector(s); };
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function pct(){
+    return Math.round(state.completed.length / 7 * 100);
+  }
+
+  function todayIndex(){
+    for(var i = 0; i < 7; i++){
+      if(state.completed.indexOf(i) === -1) return i;
+    }
+    return 6;
+  }
+
+  /* =========================================================
+     4) التنقل
+     ========================================================= */
+
+  function go(view){
+    var views = document.querySelectorAll(".view");
+    for(var i = 0; i < views.length; i++) views[i].classList.remove("on");
+
+    var target = document.getElementById("view-" + view);
+    if(!target) target = document.getElementById("view-home");
+    target.classList.add("on");
+
+    var navs = document.querySelectorAll("#nav button");
+    for(var j = 0; j < navs.length; j++){
+      navs[j].classList.toggle("active", navs[j].getAttribute("data-nav") === view);
+    }
+
+    if(view === "challenge") renderChallenge();
+    if(view === "dashboard") renderDashboard();
+    if(view === "chat") renderChat();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-nav]");
+    if(el){
+      e.preventDefault();
+      var v = el.getAttribute("data-nav");
+      if(v === "quiz"){ startQuiz(); return; }
+      if(v === "challenge" && !state.direction){ toast("دير الاختبار الأول باش يتفتح ليك التحدي"); startQuiz(); return; }
+      go(v);
+    }
+  });
+  /* =========================================================
+     5) الاختبار
+     ========================================================= */
+
+  var qIndex = 0;
+  var qScores = {};
+
+  function startQuiz(){
+    qIndex = 0;
+    qScores = {};
+    $("#quizResult").style.display = "none";
+    $("#quizBody").style.display = "block";
+    go("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[qIndex];
+    $("#qCount").textContent = "السؤال " + (qIndex + 1) + " من " + QUESTIONS.length;
+    var p = Math.round((qIndex) / QUESTIONS.length * 100);
+    $("#qPct").textContent = p + "%";
+    $("#qBar").style.width = p + "%";
+    $("#qText").textContent = q.q;
+
+    var box = $("#qOpts");
+    box.innerHTML = "";
+    q.o.forEach(function(opt, i){
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + esc(opt.t) + "</span>";
+      b.addEventListener("click", function(){ pickOption(opt); });
+      box.appendChild(b);
+    });
+  }
+
+  function pickOption(opt){
+    Object.keys(opt.s).forEach(function(k){
+      qScores[k] = (qScores[k] || 0) + opt.s[k];
+    });
+
+    qIndex++;
+    if(qIndex < QUESTIONS.length){
+      renderQuestion();
+      $("#qBar").style.width = Math.round(qIndex / QUESTIONS.length * 100) + "%";
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz(){
+    $("#qBar").style.width = "100%";
+    $("#qPct").textContent = "100%";
+
+    var best = null;
+    var bestVal = -1;
+    Object.keys(TRACKS).forEach(function(k){
+      var v = qScores[k] || 0;
+      if(v > bestVal){ bestVal = v; best = k; }
+    });
+    if(!best) best = "tech";
+
+    var total = 0;
+    Object.keys(qScores).forEach(function(k){ total += qScores[k]; });
+    var conf = total > 0 ? Math.round(bestVal / total * 100) : 0;
+
+    state.direction = best;
+    state.scores = qScores;
+    state.quizAt = Date.now();
+    if(state.completed.length === 0) state.completed = [];
+    save();
+
+    showResult(best, conf);
+  }
+
+  function showResult(key, conf){
+    var t = TRACKS[key];
+    $("#quizBody").style.display = "none";
+    var box = $("#quizResult");
+    box.style.display = "block";
+    box.innerHTML =
+      '<div class="card center">' +
+        '<div class="result-ico">' + t.emoji + '</div>' +
+        '<p class="tiny">الاتجاه اللي كيبان ليك</p>' +
+        '<h2 class="result-name grad">' + esc(t.name) + "</h2>" +
+        '<p class="small">' + esc(t.desc) + "</p>" +
+        '<p class="pill">درجة التوافق: ' + conf + "%</p>" +
+      "</div>" +
+      '<div class="card">' +
+        '<h3>شنو من بعد؟</h3>' +
+        '<p class="small">عندك دابا اتجاه واضح. الخطوة الجاية هي تحدي 7 أيام: مهمة صغيرة كل نهار كتحوّل الاتجاه لواقع.</p>' +
+        '<button class="btn btn-primary" id="toChallenge">بدا التحدي دابا</button>' +
+        '<button class="btn btn-ghost mt" id="toDash">شوف لوحتي</button>' +
+      "</div>";
+
+    document.getElementById("toChallenge").addEventListener("click", function(){
+      if(!state.direction){ toast("دير الاختبار الأول"); return; }
+      go("challenge");
+    });
+    document.getElementById("toDash").addEventListener("click", function(){ go("dashboard"); });
+      }
+  /* =========================================================
+     6) التحدي
+     ========================================================= */
+
+  function renderChallenge(){
+    if(!state.direction){
+      $("#daysList").innerHTML =
+        '<div class="card center"><p>مازال ما عندكش اتجاه.</p><button class="btn btn-primary" data-nav="quiz">دير الاختبار</button></div>';
+      $("#chPct").textContent = "0%";
+      $("#chBar").style.width = "0%";
+      $("#chState").textContent = "ما بديتيش بعد.";
+      return;
+    }
+
+    var t = TRACKS[state.direction];
+    var p = pct();
+    $("#chPct").textContent = p + "%";
+    $("#chBar").style.width = p + "%";
+
+    if(state.completed.length >= 7){
+      $("#chState").textContent = "كملت 7 أيام كاملين. مبروك عليك!";
+    } else if(state.completed.length === 0){
+      $("#chState").textContent = "اليوم 1 مفتوح. بدا بمهمة صغيرة.";
+    } else {
+      $("#chState").textContent = "كملت " + state.completed.length + " من 7 أيام. كمل بنفس الوتيرة.";
+    }
+
+    var list = $("#daysList");
+    list.innerHTML = "";
+
+    t.tasks.forEach(function(task, i){
+      var done = state.completed.indexOf(i) !== -1;
+      var unlocked = i === 0 || state.completed.indexOf(i - 1) !== -1;
+      var locked = !done && !unlocked;
+
+      var div = document.createElement("div");
+      div.className = "day" + (done ? " done" : "") + (locked ? " locked" : "");
+
+      var badge = document.createElement("div");
+      badge.className = "badge";
+      badge.textContent = done ? "✓" : (locked ? "🔒" : (i + 1));
+
+      var body = document.createElement("div");
+      body.className = "body";
+      var h = document.createElement("h3");
+      h.textContent = "اليوم " + (i + 1);
+      var pp = document.createElement("p");
+      pp.textContent = task;
+      body.appendChild(h);
+      body.appendChild(pp);
+
+      var btn = document.createElement("button");
+      btn.className = "check" + (done ? " ok" : "");
+      btn.type = "button";
+      btn.textContent = done ? "مكمل" : (locked ? "مقفول" : "كملت");
+      btn.disabled = done || locked;
+
+      btn.addEventListener("click", function(){ completeDay(i); });
+
+      div.appendChild(badge);
+      div.appendChild(body);
+      div.appendChild(btn);
+      list.appendChild(div);
+    });
+  }
+
+  function completeDay(i){
+    if(state.completed.indexOf(i) !== -1) return;
+    if(i > 0 && state.completed.indexOf(i - 1) === -1){
+      toast("كمل اليوم " + i + " الأول");
+      return;
+    }
+    state.completed.push(i);
+    state.completed.sort(function(a, b){ return a - b; });
+    save();
+    renderChallenge();
+    if(state.completed.length >= 7){
+      toast("مبروك! كملت التحدي كامل 🎉");
+    } else {
+      toast("مزيان! اليوم " + (i + 2) + " تفتح ليك");
+    }
+        }
